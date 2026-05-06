@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Malek Saidi — Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Fira+Code:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --white:#ffffff;--off:#f9f9f9;--off2:#f2f2f2;--black:#0d0d0d;--black2:#1a1a1a;
+  --ink:#2e2e2e;--muted:#6b6b6b;--light:#b0b0b0;--border:#e5e5e5;
+  --orange:#e8500a;--orange2:#ff6b2b;--orange-faint:rgba(232,80,10,0.07);
+  --syne:'Syne',sans-serif;--fira:'Fira Code',monospace;--body:'Outfit',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--body);background:var(--white);color:var(--black);overflow-x:hidden;font-weight:300;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--white);}::-webkit-scrollbar-thumb{background:var(--orange);}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:400;height:56px;display:flex;justify-content:space-between;align-items:center;padding:0 64px;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--syne);font-size:1rem;font-weight:700;letter-spacing:0.04em;color:var(--black);display:flex;align-items:center;gap:10px;}
+.nav-logo-bar{width:18px;height:2px;background:var(--orange);}
+.nav-links{display:flex;gap:36px;}
+.nav-links a{font-family:var(--fira);font-size:0.62rem;letter-spacing:0.1em;text-transform:lowercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--orange);}
+
+#hero{min-height:100vh;display:flex;align-items:center;padding:80px 64px 60px;position:relative;overflow:hidden;}
+.hero-inner{display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center;width:100%;}
+.hero-label{font-family:var(--fira);font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--orange);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.hero-label::before{content:'';width:24px;height:1px;background:var(--orange);}
+h1.hero-name{font-family:'Outfit',sans-serif;font-size:clamp(1.6rem,3vw,2.6rem);font-weight:400;line-height:1.2;letter-spacing:0.08em;color:var(--orange);margin-bottom:16px;}
+.hero-role{font-family:var(--fira);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:28px;}
+.hero-bio{font-size:1.05rem;line-height:1.85;color:var(--ink);max-width:500px;margin-bottom:40px;}
+.hero-bio strong{color:var(--black);font-weight:500;}
+.hero-domains{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:44px;}
+.domain-pill{font-family:var(--fira);font-size:0.6rem;letter-spacing:0.08em;padding:6px 14px;border:1px solid var(--border);color:var(--ink);transition:border-color 0.2s,color 0.2s,background 0.2s;}
+.domain-pill:hover,.domain-pill.active{border-color:var(--orange);color:var(--orange);background:var(--orange-faint);}
+.hero-btns{display:flex;gap:14px;}
+.btn-primary{padding:13px 36px;background:var(--black);color:var(--white);font-family:var(--fira);font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:background 0.25s,transform 0.15s;}
+.btn-primary:hover{background:var(--orange);transform:translateY(-2px);}
+.btn-outline{padding:13px 36px;background:transparent;color:var(--black);font-family:var(--fira);font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;display:inline-block;border:1px solid var(--black);transition:border-color 0.2s,color 0.2s,transform 0.15s;}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px);}
+.hero-canvas-wrap{position:relative;width:420px;height:420px;}
+#nn-canvas{width:100%;height:100%;}
+.canvas-label{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-family:var(--fira);font-size:0.52rem;letter-spacing:0.15em;color:var(--light);white-space:nowrap;}
+
+.sec-wrap{padding:100px 64px;}
+.sec-wrap.alt{background:var(--off);}
+.sec-head{margin-bottom:60px;}
+.sec-tag{font-family:var(--fira);font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--orange);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.sec-tag::before{content:'';width:20px;height:1px;background:var(--orange);}
+.sec-title{font-family:var(--syne);font-size:clamp(2rem,4vw,3.2rem);font-weight:700;color:var(--black);letter-spacing:-0.02em;line-height:1.05;}
+.sec-title span{color:var(--orange);}
+
+#about .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.about-text p{font-size:0.95rem;line-height:1.9;color:var(--ink);margin-bottom:20px;}
+.about-text p strong{color:var(--black);font-weight:500;}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--border);border-left:1px solid var(--border);}
+.astat{padding:24px 20px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.astat-n{font-family:var(--syne);font-size:2.4rem;font-weight:700;color:var(--orange);line-height:1;margin-bottom:4px;}
+.astat-l{font-family:var(--fira);font-size:0.52rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
+.expertise-list{display:flex;flex-direction:column;}
+.exp-item{padding:22px 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start;}
+.exp-item:last-child{border-bottom:none;}
+.exp-num{font-family:var(--fira);font-size:0.55rem;color:var(--orange);padding-top:4px;}
+.exp-title{font-family:var(--syne);font-size:1rem;font-weight:600;color:var(--black);margin-bottom:6px;}
+.exp-desc{font-size:0.82rem;line-height:1.7;color:var(--muted);}
+
+#projects .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--border);}
+.proj-card{background:var(--white);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:background 0.25s;position:relative;overflow:hidden;}
+.proj-card:hover{background:var(--off);}
+.proj-img{width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--off2);position:relative;}
+.proj-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;display:block;position:relative;z-index:1;}
+.proj-card:hover .proj-img img{transform:scale(1.04);}
+.proj-img::after{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fira);font-size:0.52rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--light);background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0;}
+.proj-body{padding:32px 32px 36px;flex:1;display:flex;flex-direction:column;}
+.proj-tag{font-family:var(--fira);font-size:0.52rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--orange);margin-bottom:10px;}
+.proj-name{font-family:var(--syne);font-size:1.3rem;font-weight:700;color:var(--black);margin-bottom:10px;line-height:1.2;}
+.proj-desc{font-size:0.85rem;line-height:1.8;color:var(--ink);margin-bottom:16px;flex:1;}
+.proj-learned{font-size:0.78rem;line-height:1.7;color:var(--muted);margin-bottom:20px;padding-left:12px;border-left:2px solid var(--orange);}
+.proj-footer{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border);}
+.proj-stack{display:flex;flex-wrap:wrap;gap:5px;}
+.proj-stack span{font-family:var(--fira);font-size:0.5rem;padding:2px 8px;border:1px solid var(--border);color:var(--muted);}
+.proj-link{font-family:var(--fira);font-size:0.6rem;letter-spacing:0.08em;color:var(--black);display:flex;align-items:center;gap:6px;white-space:nowrap;transition:color 0.2s,gap 0.2s;text-decoration:none;}
+.proj-card:hover .proj-link{color:var(--orange);gap:10px;}
+
+#contact{background:var(--black);}
+#contact .sec-tag{color:var(--orange2);}
+#contact .sec-tag::before{background:var(--orange2);}
+#contact .sec-title{color:var(--white);}
+#contact .sec-title span{color:var(--orange2);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+.contact-intro{font-size:0.92rem;line-height:1.9;color:rgba(255,255,255,0.5);margin-bottom:36px;}
+.contact-links{display:flex;flex-direction:column;gap:0;}
+.cl{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.07);text-decoration:none;color:inherit;transition:padding-left 0.2s;}
+.cl:hover{padding-left:6px;}
+.cl:last-child{border-bottom:none;}
+.cl-icon{width:38px;height:38px;flex-shrink:0;border:1px solid rgba(232,80,10,0.35);display:flex;align-items:center;justify-content:center;font-family:var(--fira);font-size:0.62rem;color:var(--orange2);transition:background 0.2s;}
+.cl:hover .cl-icon{background:rgba(232,80,10,0.1);}
+.cl-label{font-family:var(--fira);font-size:0.5rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:3px;}
+.cl-val{font-size:0.85rem;color:rgba(255,255,255,0.65);}
+.contact-form{display:flex;flex-direction:column;gap:16px;}
+.cf-label{font-family:var(--fira);font-size:0.5rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-bottom:6px;}
+.cf-input,.cf-ta{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);padding:12px 14px;color:var(--white);font-family:var(--body);font-size:0.88rem;font-weight:300;outline:none;transition:border-color 0.2s;}
+.cf-input:focus,.cf-ta:focus{border-color:var(--orange);}
+.cf-input::placeholder,.cf-ta::placeholder{color:rgba(255,255,255,0.2);}
+.cf-ta{height:110px;resize:none;}
+.cf-btn{padding:13px 36px;background:var(--orange);color:var(--white);font-family:var(--fira);font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;border:none;cursor:pointer;align-self:flex-start;transition:background 0.25s,transform 0.15s;}
+.cf-btn:hover{background:var(--orange2);transform:translateY(-2px);}
+footer{background:var(--black);border-top:1px solid rgba(255,255,255,0.06);padding:20px 64px;display:flex;justify-content:space-between;align-items:center;}
+.f-copy{font-family:var(--fira);font-size:0.58rem;color:rgba(255,255,255,0.2);}
+.f-copy span{color:var(--orange2);}
+.f-logo{font-family:var(--syne);font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.15);}
+.r{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.r.in{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+@media(max-width:1000px){
+  nav{padding:0 24px;}
+  #hero,.sec-wrap{padding-left:24px;padding-right:24px;}
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-canvas-wrap{display:none;}
+  #about .about-grid{grid-template-columns:1fr;}
+  #projects .projects-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  footer{padding:16px 24px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><div class="nav-logo-bar"></div>Malek Saidi</div>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#projects">projects</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-label">Data Scientist · IA Appliquée · Innovation · ESG</div>
+      <h1 class="hero-name">Malek Saidi</h1>
+      <div class="hero-role">Data Science &nbsp;·&nbsp; IA &nbsp;·&nbsp; Innovation &nbsp;·&nbsp; Durabilité</div>
+      <p class="hero-bio">
+        Je construis des solutions data concrètes — de l'exploration à la mise en production.
+        Je m'intéresse particulièrement aux projets à forte valeur ajoutée dans le
+        <strong>transport et la mobilité</strong>, ainsi qu'à la <strong>prévision industrielle</strong>
+        et l'<strong>IA générative</strong> appliquée.
+      </p>
+      <div class="hero-domains">
+        <span class="domain-pill active">Machine Learning</span>
+        <span class="domain-pill active">Data Engineering</span>
+        <span class="domain-pill active">IA Générative</span>
+        <span class="domain-pill active">Transport & Mobilité</span>
+        <span class="domain-pill">Séries Temporelles</span>
+        <span class="domain-pill">ESG & Transition</span>
+        <span class="domain-pill">NLP</span>
+        <span class="domain-pill">Computer Vision</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">Voir mes projets</a>
+        <a href="https://github.com/malek-lab" target="_blank" class="btn-outline">GitHub</a>
+      </div>
+    </div>
+    <div class="hero-canvas-wrap">
+      <canvas id="nn-canvas"></canvas>
+      <div class="canvas-label">neural network · real-time simulation</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-wrap">
+    <div class="sec-head r">
+      <div class="sec-tag">01 · Présentation</div>
+      <div class="sec-title">À propos <span>de moi</span></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="r">
+          Étudiante en M2 Mathématiques Appliquées, Data Science à l'Université d'Angers,
+          je construis des solutions data de bout en bout — de la modélisation statistique
+          à la mise en production.
+        </p>
+        <p class="r d1">
+          Mes projets touchent à la <strong>prévision industrielle</strong>,
+          à la <strong>mobilité urbaine</strong>, à l'<strong>IA générative</strong>
+          et aux <strong>enjeux ESG</strong>. Ce qui m'intéresse, c'est que les modèles
+          servent vraiment — qu'ils soient utilisés, compris et maintenus.
+        </p>
+        <p class="r d2">
+          En alternance chez Serta Group, je conçois des modèles de prévision
+          déployés en production sur des systèmes industriels internationaux.
+          Mon programme Erasmus à Magdeburg m'a sensibilisée aux enjeux ESG,
+          à la décarbonation et à la taxonomie verte européenne.
+        </p>
+        <div class="about-stats r d3">
+          <div class="astat"><div class="astat-n" data-count="5">0</div><div class="astat-l">Projets</div></div>
+          <div class="astat"><div class="astat-n" data-count="3">0</div><div class="astat-l">Domaines</div></div>
+          <div class="astat"><div class="astat-n">∞</div><div class="astat-l">Curiosité</div></div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="expertise-list">
+          <div class="exp-item r">
+            <div class="exp-num">01</div>
+            <div>
+              <div class="exp-title">Machine Learning & IA</div>
+              <div class="exp-desc">Modèles prédictifs supervisés et non supervisés, de l'exploration à la mise en production avec MLflow et Docker.</div>
+            </div>
+          </div>
+          <div class="exp-item r d1">
+            <div class="exp-num">02</div>
+            <div>
+              <div class="exp-title">Transport & Mobilité Urbaine</div>
+              <div class="exp-desc">Analyse des facteurs de retard, prédiction sur données réelles de transport urbain (Naolib), visualisation des résultats.</div>
+            </div>
+          </div>
+          <div class="exp-item r d2">
+            <div class="exp-num">03</div>
+            <div>
+              <div class="exp-title">IA Générative & NLP</div>
+              <div class="exp-desc">Fine-tuning de modèles de langage, pipelines RAG, agents IA — applications concrètes sur données réelles.</div>
+            </div>
+          </div>
+          <div class="exp-item r d3">
+            <div class="exp-num">04</div>
+            <div>
+              <div class="exp-title">ESG & Transition Durable</div>
+              <div class="exp-desc">CSRD, SFDR, taxonomie verte, décarbonation, risques climatiques — data au service de la transition énergétique.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-wrap">
+    <div class="sec-head r">
+      <div class="sec-tag">02 · Réalisations</div>
+      <div class="sec-title">Mes <span>projets</span></div>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Projet Naolib -->
+      <a href="https://github.com/malek-lab" target="_blank" class="proj-card r">
+        <div class="proj-img" data-label="Transport · Naolib · Nantes">
+        </div>
+        <div class="proj-body">
+          <div class="proj-tag">Transport · Mobilité · Économétrie</div>
+          <div class="proj-name">Prédiction de Retards — Réseau Nantais (Naolib)</div>
+          <div class="proj-desc">
+            Analyse des facteurs influençant les retards du réseau de transport nantais.
+            Modélisation économétrique et prédictive sur les données open data Naolib :
+            météo, heure, ligne, trafic, fréquentation.
+          </div>
+          <div class="proj-learned">
+            Pipeline complet : exploration → feature engineering → régression → modèles prédictifs.
+            Visualisation des résultats et recommandations opérationnelles.
+          </div>
+          <div class="proj-footer">
+            <div class="proj-stack"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Statsmodels</span><span>Matplotlib</span></div>
+            <div class="proj-link">GitHub &rarr;</div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Projet Serta -->
+      <div class="proj-card r d1">
+        <div class="proj-img" data-label="Serta Group · Production · Prévision"></div>
+        <div class="proj-body">
+          <div class="proj-tag">Séries Temporelles · Production · Industrie</div>
+          <div class="proj-name">Prévision Industrielle — Serta Group</div>
+          <div class="proj-desc">
+            Modèles de prévision déployés en production sur des systèmes industriels internationaux.
+            Détection d'anomalies, optimisation des processus et pilotage opérationnel.
+          </div>
+          <div class="proj-learned">
+            SARIMA, Prophet, NeuralProphet, LSTM — choix et validation du modèle en contexte de production réelle.
+            Déploiement MLflow, Docker, Azure. Temps de traitement réduit d'une semaine à 2h.
+          </div>
+          <div class="proj-footer">
+            <div class="proj-stack"><span>Python</span><span>SARIMA</span><span>Prophet</span><span>LSTM</span><span>MLflow</span><span>Docker</span></div>
+            <div class="proj-link">Projet confidentiel</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projet NLP/IA Gen -->
+      <a href="https://github.com/malek-lab/IA_GEN/tree/main" target="_blank" class="proj-card r d2">
+        <div class="proj-img" data-label="NLP · LLMs · IA Générative"></div>
+        <div class="proj-body">
+          <div class="proj-tag">NLP · LLM · IA Générative · RAG</div>
+          <div class="proj-name">IA Générative & Traitement du Langage</div>
+          <div class="proj-desc">
+            Fine-tuning de BERT et LLMs open source, pipelines RAG avec LangChain et ChromaDB,
+            architectures agentiques. Applications concrètes sur données textuelles réelles.
+          </div>
+          <div class="proj-learned">
+            Tokenisation, embeddings, fine-tuning, évaluation — pipeline complet.
+            Déploiement Docker et monitoring MLflow.
+          </div>
+          <div class="proj-footer">
+            <div class="proj-stack"><span>Python</span><span>HuggingFace</span><span>BERT</span><span>LangChain</span><span>RAG</span><span>PyTorch</span></div>
+            <div class="proj-link">GitHub &rarr;</div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Projet Amazon -->
+      <div class="proj-card r d3">
+        <div class="proj-img" data-label="Amazon · Économétrie · Comportement"></div>
+        <div class="proj-body">
+          <div class="proj-tag">Économétrie · Comportement Consommateur · Segmentation</div>
+          <div class="proj-name">Comportement d'Achat en Ligne — Amazon</div>
+          <div class="proj-desc">
+            Étude économétrique sur les déterminants des décisions d'achat de consommateurs Amazon.
+            Segmentation des profils clients et identification des variables les plus explicatives.
+          </div>
+          <div class="proj-learned">
+            Modèles de régression, tests de significativité, clustering K-Means et CAH.
+            Rapport d'analyse complet sur les résultats.
+          </div>
+          <div class="proj-footer">
+            <div class="proj-stack"><span>R</span><span>SAS</span><span>Régression</span><span>K-Means</span><span>CAH</span><span>ACP</span></div>
+            <div class="proj-link">Rapport disponible</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Deep Learning -->
+    <div style="padding:64px 0 32px;border-top:1px solid var(--border);margin-top:2px;">
+      <div class="sec-tag" style="margin-bottom:8px;">Deep Learning & Optimisation</div>
+      <div class="sec-title" style="font-size:clamp(1.4rem,2.5vw,2rem);">Réseaux de neurones & <span>SGD</span></div>
+    </div>
+    <div class="projects-grid" style="grid-template-columns:1fr;">
+      <div class="proj-card r" style="max-width:760px;">
+        <div class="proj-img" data-label="SGD · Optimisation Stochastique"></div>
+        <div class="proj-body">
+          <div class="proj-tag">Deep Learning · Optimisation · Mathématiques</div>
+          <div class="proj-name">Convergence SGD & Optimiseurs — Étude Mathématique</div>
+          <div class="proj-desc">
+            Démonstration rigoureuse de la convergence de la descente de gradient stochastique
+            via la théorie des martingales. Comparaison des familles d'optimiseurs utilisés en deep learning.
+          </div>
+          <div class="proj-learned">
+            SGD, Momentum, Nesterov, RMSprop, Adam, AdamW — méthodes de moment et adaptatives.
+            Implémentation et analyse sur architectures CNN, RNN, Transformers.
+          </div>
+          <div class="proj-footer">
+            <div class="proj-stack"><span>Python</span><span>PyTorch</span><span>SGD</span><span>Adam</span><span>AdamW</span></div>
+            <div class="proj-link">Rapport disponible</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Computer Vision -->
+    <div style="padding:64px 0 32px;border-top:1px solid var(--border);margin-top:2px;">
+      <div class="sec-tag" style="margin-bottom:8px;">Computer Vision</div>
+      <div class="sec-title" style="font-size:clamp(1.4rem,2.5vw,2rem);">Détection & <span>Segmentation</span></div>
+    </div>
+    <div class="projects-grid" style="grid-template-columns:1fr;">
+      <div class="proj-card r" style="max-width:760px;">
+        <div class="proj-img" data-label="Computer Vision · YOLO · U-Net"></div>
+        <div class="proj-body">
+          <div class="proj-tag">Computer Vision · Détection · Segmentation · Signal</div>
+          <div class="proj-name">Détection, Segmentation & Classification d'Images</div>
+          <div class="proj-desc">
+            Classification, détection d'objets et segmentation sur jeux de données réels.
+            Comparaison des grandes architectures de référence du domaine.
+          </div>
+          <div class="proj-learned">
+            YOLO et U-Net pour la détection et la segmentation industrielle.
+            Transformée de Fourier, filtres de Sobel et Canny, entropie de Shannon.
+          </div>
+          <div class="proj-footer">
+            <div class="proj-stack"><span>Python</span><span>YOLO</span><span>U-Net</span><span>OpenCV</span><span>PyTorch</span></div>
+            <div class="proj-link">TP disponible</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="sec-wrap">
+    <div class="sec-head r">
+      <div class="sec-tag">03 · Contact</div>
+      <div class="sec-title">Entrons en <span>contact</span></div>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-intro r">Ouverte aux opportunités en data science, IA appliquée et innovation. N'hésitez pas à me contacter.</p>
+        <div class="contact-links">
+          <a href="https://github.com/malek-lab" target="_blank" class="cl r">
+            <div class="cl-icon">GH</div>
+            <div><div class="cl-label">GitHub</div><div class="cl-val">github.com/malek-lab</div></div>
+          </a>
+          <a href="https://www.linkedin.com/in/malek-saidi-bb8b3b29a/" target="_blank" class="cl r d1">
+            <div class="cl-icon">in</div>
+            <div><div class="cl-label">LinkedIn</div><div class="cl-val">Malek Saidi</div></div>
+          </a>
+          <a href="mailto:saidi-malek@hotmail.com" class="cl r d2">
+            <div class="cl-icon">@</div>
+            <div><div class="cl-label">Email</div><div class="cl-val">saidi-malek@hotmail.com</div></div>
+          </a>
+        </div>
+      </div>
+      <form class="contact-form r" onsubmit="handleSubmit(event)">
+        <div><label class="cf-label">Nom</label><input class="cf-input" type="text" placeholder="Votre nom"/></div>
+        <div><label class="cf-label">Email</label><input class="cf-input" type="email" placeholder="votre@email.com"/></div>
+        <div><label class="cf-label">Message</label><textarea class="cf-ta" placeholder="Votre message..."></textarea></div>
+        <button type="submit" class="cf-btn">Envoyer</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-copy">© 2026 <span>Malek Saidi</span> — Data Scientist</div>
+  <div class="f-logo">MS</div>
+</footer>
+
+<script>
+(function(){
+  const canvas=document.getElementById('nn-canvas');
+  const gl=canvas.getContext('webgl')||canvas.getContext('experimental-webgl');
+  if(!gl){canvas.style.display='none';return;}
+  function resize(){const p=canvas.parentElement;canvas.width=p.offsetWidth||420;canvas.height=p.offsetHeight||420;gl.viewport(0,0,canvas.width,canvas.height);}
+  resize();window.addEventListener('resize',resize);
+  const VS=`attribute vec3 aPos;uniform mat4 uMVP;void main(){gl_Position=uMVP*vec4(aPos,1.0);gl_PointSize=10.0;}`;
+  const FS_NODE=`precision mediump float;uniform vec4 uColor;void main(){vec2 c=gl_PointCoord-0.5;float d=dot(c,c);if(d>0.25)discard;float a=1.0-smoothstep(0.18,0.25,d);gl_FragColor=vec4(uColor.rgb,uColor.a*a);}`;
+  const FS_LINE=`precision mediump float;uniform vec4 uColor;void main(){gl_FragColor=uColor;}`;
+  function mkShader(src,type){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+  function mkProg(vs,fs){const p=gl.createProgram();gl.attachShader(p,mkShader(vs,gl.VERTEX_SHADER));gl.attachShader(p,mkShader(fs,gl.FRAGMENT_SHADER));gl.linkProgram(p);return p;}
+  const nodeProg=mkProg(VS,FS_NODE);const lineProg=mkProg(VS,FS_LINE);
+  const LAYERS=[4,6,6,3];const GAP_X=2.8,GAP_Y=1.3;
+  const nodes=[];LAYERS.forEach((cnt,li)=>{const totalH=(cnt-1)*GAP_Y;for(let ni=0;ni<cnt;ni++)nodes.push({li,ni,x:-((LAYERS.length-1)*GAP_X)/2+li*GAP_X,y:-totalH/2+ni*GAP_Y,z:0});});
+  const edges=[];for(let li=0;li<LAYERS.length-1;li++){const aNodes=nodes.filter(n=>n.li===li);const bNodes=nodes.filter(n=>n.li===li+1);aNodes.forEach(a=>bNodes.forEach(b=>edges.push({a,b,li,ni:a.ni,nj:b.ni})));}
+  const nodeBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,nodeBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(nodes.flatMap(n=>[n.x,n.y,n.z])),gl.STATIC_DRAW);
+  const lineBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,lineBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(edges.flatMap(e=>[e.a.x,e.a.y,e.a.z,e.b.x,e.b.y,e.b.z])),gl.STATIC_DRAW);
+  function mat4(){return new Float32Array(16);}
+  function identity(m){m[0]=1;m[1]=0;m[2]=0;m[3]=0;m[4]=0;m[5]=1;m[6]=0;m[7]=0;m[8]=0;m[9]=0;m[10]=1;m[11]=0;m[12]=0;m[13]=0;m[14]=0;m[15]=1;return m;}
+  function perspective(m,fov,asp,near,far){const f=1/Math.tan(fov/2);m[0]=f/asp;m[1]=0;m[2]=0;m[3]=0;m[4]=0;m[5]=f;m[6]=0;m[7]=0;m[8]=0;m[9]=0;m[10]=(far+near)/(near-far);m[11]=-1;m[12]=0;m[13]=0;m[14]=(2*far*near)/(near-far);m[15]=0;return m;}
+  function mul(out,a,b){for(let r=0;r<4;r++)for(let c=0;c<4;c++){let v=0;for(let k=0;k<4;k++)v+=a[r+k*4]*b[k+c*4];out[r+c*4]=v;}return out;}
+  let signals=[];
+  function spawnSignal(){const ni=Math.floor(Math.random()*LAYERS[0]);const path=[];let curLi=0,curNi=ni;while(curLi<LAYERS.length){path.push({li:curLi,ni:curNi});if(curLi<LAYERS.length-1)curNi=Math.floor(Math.random()*LAYERS[curLi+1]);curLi++;}signals.push({t:0,path});}
+  for(let i=0;i<4;i++)setTimeout(spawnSignal,i*400);
+  let nodeActive=new Array(nodes.length).fill(0);let edgeActive=new Array(edges.length).fill(0);
+  const edgeMap={};edges.forEach((e,i)=>{edgeMap[`${e.li}_${e.ni}_${e.nj}`]=i;});
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  const proj=mat4();perspective(proj,Math.PI/5,1,0.1,50);const view=mat4();identity(view);view[14]=-13;
+  const ry=mat4();const rx=mat4();const tmp=mat4();const mvp=mat4();
+  let t=0,spawnT=0;
+  function draw(){
+    requestAnimationFrame(draw);t+=0.013;spawnT+=0.013;
+    const W=canvas.width,H=canvas.height;gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    perspective(proj,Math.PI/5,W/H,0.1,50);
+    identity(ry);ry[0]=Math.cos(Math.sin(t*0.28)*0.45);ry[2]=Math.sin(Math.sin(t*0.28)*0.45);ry[8]=-ry[2];ry[10]=ry[0];
+    identity(rx);const ax=Math.sin(t*0.18)*0.18;rx[5]=Math.cos(ax);rx[6]=-Math.sin(ax);rx[9]=Math.sin(ax);rx[10]=Math.cos(ax);
+    mul(tmp,ry,rx);mul(tmp,view,tmp);mul(mvp,proj,tmp);
+    if(spawnT>0.65){spawnT=0;if(signals.length<6)spawnSignal();}
+    nodeActive.fill(0);edgeActive.fill(0);
+    signals=signals.filter(sig=>{sig.t+=0.028;const si=Math.floor(sig.t);if(si>=sig.path.length)return false;const cur=sig.path[si];const nIdx=nodes.findIndex(n=>n.li===cur.li&&n.ni===cur.ni);if(nIdx>=0)nodeActive[nIdx]=1;if(si<sig.path.length-1){const nxt=sig.path[si+1];const eKey=`${cur.li}_${cur.ni}_${nxt.ni}`;if(edgeMap[eKey]!==undefined)edgeActive[edgeMap[eKey]]=1;}return true;});
+    gl.useProgram(lineProg);const lPos=gl.getAttribLocation(lineProg,'aPos');const lMVP=gl.getUniformLocation(lineProg,'uMVP');const lCol=gl.getUniformLocation(lineProg,'uColor');gl.uniformMatrix4fv(lMVP,false,mvp);gl.bindBuffer(gl.ARRAY_BUFFER,lineBuf);gl.enableVertexAttribArray(lPos);gl.vertexAttribPointer(lPos,3,gl.FLOAT,false,0,0);
+    edges.forEach((e,i)=>{if(edgeActive[i])gl.uniform4f(lCol,0.91,0.31,0.04,0.85);else gl.uniform4f(lCol,0.15,0.15,0.15,0.35);gl.drawArrays(gl.LINES,i*2,2);});
+    gl.useProgram(nodeProg);const nPos=gl.getAttribLocation(nodeProg,'aPos');const nMVP=gl.getUniformLocation(nodeProg,'uMVP');const nCol=gl.getUniformLocation(nodeProg,'uColor');gl.uniformMatrix4fv(nMVP,false,mvp);gl.bindBuffer(gl.ARRAY_BUFFER,nodeBuf);gl.enableVertexAttribArray(nPos);gl.vertexAttribPointer(nPos,3,gl.FLOAT,false,0,0);
+    nodes.forEach((n,i)=>{if(nodeActive[i]){const pulse=0.7+0.3*Math.sin(t*10);gl.uniform4f(nCol,0.91,0.31+pulse*0.1,0.04,1.0);}else gl.uniform4f(nCol,0.12,0.12,0.12,0.9);gl.drawArrays(gl.POINTS,i,1);});
+  }
+  draw();
+})();
+
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:0.1});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{const target=+el.dataset.count;let n=0;const iv=setInterval(()=>{n=Math.min(n+1,target);el.textContent=n;if(n>=target)clearInterval(iv);},80);});
+function handleSubmit(e){e.preventDefault();const btn=e.target.querySelector('.cf-btn');btn.textContent='Message envoyé';btn.style.background='#2d6a4f';setTimeout(()=>{btn.textContent='Envoyer';btn.style.background='';e.target.reset();},3000);}
+</script>
+</body>
+</html>
